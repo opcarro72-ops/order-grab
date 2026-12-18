@@ -291,42 +291,32 @@ const liveBox = document.querySelector(".live-box");
 const liveUser = document.getElementById("liveUser");
 const liveAmount = document.getElementById("liveAmount");
 
-
-// প্রতিবার পেজ লোডে এলোমেলো User নির্বাচন
 let lastIndex = Math.floor(Math.random() * users.length);
-
 function showRandomLiveMessage() {
   let i;
-
   do {
     i = Math.floor(Math.random() * users.length);
   } while (i === lastIndex && users.length > 1);
-
   lastIndex = i;
-
   liveUser.innerText = users[i] + " successful";
   liveAmount.innerText = amounts[i] + " USDT";
 }
 
-// প্রথমবারও এলোমেলো Message দেখাবে
 showRandomLiveMessage();
 liveBox.classList.add("live-enter");
 
-// এরপর প্রতি 4.2 সেকেন্ডে নতুন এলোমেলো Message
 setInterval(() => {
   liveBox.classList.remove("live-enter");
   liveBox.classList.add("live-exit");
 
   setTimeout(() => {
     showRandomLiveMessage();
-
     liveBox.classList.remove("live-exit");
     void liveBox.offsetWidth;
     liveBox.classList.add("live-enter");
   }, 600);
 
 }, 4200);
-
 
 </script>
 
