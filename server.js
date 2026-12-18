@@ -26,7 +26,7 @@ const depositWallets = [
   },
 
   {
-    address: "TSeebSLQExiSRsaQMvgap8v7EZHKeQLcNe",
+    address: "TWYonZxxsuCrA9ge3bWVnHLzECnc1umhrE",
     qr: "qr333.png"
   },
 
